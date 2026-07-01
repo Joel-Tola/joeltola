@@ -6,6 +6,12 @@
 
 ---
 
+## Document Version
+
+**1.1**
+
+---
+
 ## Date
 
 **2026-07-01**
@@ -48,30 +54,49 @@ None
 * Architecture
 * Platform
 * Foundation
-* Engineering
-* Portfolio
+* Product
+* Strategy
 
 ---
 
 # Context
 
-The objective of **joeltola.com** is to provide a long-term engineering platform rather than a standalone portfolio website.
+The objective of **joeltola.com** is to establish a long-lived Engineering Platform rather than a traditional portfolio website.
 
-The platform will act as the public entry point for Joel Tola's software engineering work, allowing visitors to learn about the engineer, explore current and future projects, access professional information, and discover software products developed over time.
+The platform will act as the public entry point for Joel Tola's software engineering work, providing visitors with a central location to discover projects, learn about the engineer behind them, access professional information, and navigate future applications.
 
-The platform is expected to evolve continuously. While the initial release will contain only informational pages, future work will introduce multiple applications such as developer tools, learning platforms, blogs, automation projects, and other software products.
+Over time, the platform is expected to evolve into an ecosystem containing multiple software products with different responsibilities, technologies, and deployment models.
 
-Some future applications may become fully integrated into the platform, while others may evolve into independent products hosted on their own subdomains. The architecture must support both approaches without requiring significant redesign.
+Some applications may become integrated into the platform, while others may evolve into independent products hosted on dedicated subdomains.
 
-This decision establishes the long-term direction of the project before implementation begins.
+The architecture should support this evolution without requiring significant redesign of the platform.
+
+This ADR establishes the strategic product direction before implementation begins.
+
+---
+
+# Decision Drivers
+
+The decision to establish an Engineering Platform is based on the following drivers:
+
+* Long-term platform vision.
+* Extensibility.
+* Maintainability.
+* Incremental delivery.
+* Professional engineering practices.
+* Consistent user experience.
+* Centralized project discovery.
+* Future application integration.
 
 ---
 
 # Decision
 
-The project will begin by implementing an **Engineering Platform Foundation**.
+The first product delivered by this repository will be the **Engineering Platform**.
 
-The platform will initially contain the following sections:
+The platform will serve as the public entry point for the joeltola.com ecosystem.
+
+Its initial capabilities include:
 
 * Home
 * About
@@ -79,7 +104,7 @@ The platform will initially contain the following sections:
 * Resume
 * Contact
 
-Future platform sections may include, but are not limited to:
+Future capabilities may include:
 
 * Now
 * Articles
@@ -88,27 +113,39 @@ Future platform sections may include, but are not limited to:
 * Changelog
 * Speaking
 
-The platform will serve as the central navigation point for all current and future software projects.
+The platform is responsible for presenting Joel Tola's professional profile, showcasing software projects, and providing navigation across the engineering ecosystem.
 
-Future applications may be exposed using either of the following approaches:
+Future applications may be exposed using either of the following integration models:
 
-### Integrated Routes
+### Integrated Applications
 
-Examples:
+Examples include:
 
 * `joeltola.com/job-seeker`
-* `joeltola.com/blog`
 * `joeltola.com/knowledgehub`
+* `joeltola.com/blog`
 
 ### Independent Products
 
-Examples:
+Examples include:
 
 * `jobs.joeltola.com`
 * `api.joeltola.com`
 * `playground.joeltola.com`
 
-The implementation must remain flexible enough to support either deployment model without requiring architectural changes to the platform itself.
+The platform architecture must support both models without requiring fundamental architectural changes.
+
+---
+
+# Rationale
+
+Establishing an Engineering Platform instead of a standalone portfolio creates a sustainable foundation for long-term growth.
+
+The platform becomes a permanent engineering asset rather than a temporary showcase website.
+
+It provides a consistent user experience while allowing applications to evolve independently when justified by their requirements.
+
+This approach also supports the educational objectives of the project by demonstrating professional engineering practices, including architectural planning, documentation, decision tracking, and incremental evolution.
 
 ---
 
@@ -118,7 +155,7 @@ The implementation must remain flexible enough to support either deployment mode
 
 **Rejected**
 
-A traditional portfolio website would satisfy the initial requirements but would likely require significant restructuring as additional projects are introduced.
+A traditional portfolio website satisfies the initial requirements but would likely require significant restructuring as additional applications are introduced.
 
 ---
 
@@ -126,29 +163,15 @@ A traditional portfolio website would satisfy the initial requirements but would
 
 **Rejected**
 
-Maintaining an independent website for every project would duplicate infrastructure, navigation, branding, deployment processes, and documentation while creating an inconsistent user experience.
+Independent websites would duplicate infrastructure, navigation, branding, and documentation while creating an inconsistent experience across the ecosystem.
 
 ---
 
-## Alternative 3 – Microservices and Distributed Platform from Day One
+## Alternative 3 – Fully Distributed Platform from Day One
 
 **Rejected**
 
-Although technically feasible, introducing a distributed architecture before the project requires it would increase operational complexity without providing proportional value.
-
----
-
-# Rationale
-
-The Engineering Platform Foundation provides a scalable approach that balances simplicity with long-term flexibility.
-
-The platform becomes a permanent engineering asset instead of a temporary portfolio.
-
-It establishes a consistent experience across projects while allowing individual applications to evolve independently when necessary.
-
-This approach also supports the educational objectives of the project by demonstrating professional engineering practices such as architectural planning, documentation, decision tracking, and incremental evolution.
-
-The chosen direction encourages sustainable growth without committing prematurely to deployment or hosting strategies for future applications.
+Introducing a distributed platform architecture before it is required would increase operational complexity without delivering proportional value.
 
 ---
 
@@ -156,21 +179,21 @@ The chosen direction encourages sustainable growth without committing prematurel
 
 ## Positive
 
-* Establishes a clear long-term vision for the platform.
-* Creates a single entry point for all software projects.
-* Supports both integrated applications and standalone products.
-* Encourages a consistent user experience and branding.
-* Reduces future architectural rework.
+* Establishes a clear long-term product vision.
+* Creates a central entry point for all software projects.
+* Supports incremental platform evolution.
+* Enables both integrated applications and independent products.
+* Encourages consistent branding and user experience.
 * Demonstrates professional software architecture practices.
-* Aligns with the long-term roadmap of the Engineering Mentorship Project.
+* Aligns with the long-term engineering roadmap.
 
 ## Negative
 
 * Requires additional planning before implementation.
 * Introduces architectural concepts that will not be fully utilized during the first release.
-* Requires ongoing documentation as the platform evolves.
+* Requires continuous documentation as the platform evolves.
 
-These trade-offs are considered acceptable because the platform is intended to evolve over multiple years.
+These trade-offs are considered acceptable because the platform is intended to evolve over many years.
 
 ---
 
@@ -182,21 +205,27 @@ These trade-offs are considered acceptable because the platform is intended to e
 
 ## Related ADRs
 
-* ADR-0002 – Monorepo Architecture *(planned)*
-* ADR-0003 – Technology Stack Selection *(planned)*
-* ADR-0004 – Design System *(planned)*
-* ADR-0005 – Deployment Strategy *(planned)*
+* ADR-0002 – Monorepo Architecture
+* ADR-0003 – Engineering Platform Technology Strategy
 
 ## Related Documentation
 
-* `docs/vision.md`
-* `docs/roadmap.md`
-* `docs/architecture/system-overview.md`
+* `vision.md`
+* `roadmap.md`
+* `architecture/system-overview.md`
 
 ---
 
 # Notes
 
-This ADR defines the product architecture and long-term vision of the platform.
+This ADR establishes the long-term product strategy for the Engineering Platform.
 
-It intentionally does **not** prescribe implementation details such as programming languages, frameworks, deployment technologies, or infrastructure. Those concerns are addressed in subsequent ADRs.
+It intentionally avoids implementation concerns such as repository organization, technology selection, infrastructure, deployment, and coding standards. Those concerns are addressed in subsequent ADRs and supporting documentation.
+
+---
+
+# Revision History
+
+Version	    Date	        Description
+1.0	        2026-07-01	    Initial version.
+1.1	        2026-07-01	    Updated to align with the standardized ADR template, added Decision Drivers, refined architectural terminology, and improved references.

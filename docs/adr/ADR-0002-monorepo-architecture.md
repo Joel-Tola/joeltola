@@ -6,6 +6,12 @@
 
 ---
 
+## Document Version
+
+**1.1**
+
+---
+
 ## Date
 
 **2026-07-01**
@@ -49,91 +55,96 @@ None
 * Repository
 * Monorepo
 * Platform
-* Foundation
+* Engineering
 
 ---
 
 # Context
 
-The Engineering Platform is intended to evolve over multiple years and host a growing ecosystem of software projects.
+The Engineering Platform is expected to evolve into a long-term ecosystem containing multiple applications, shared libraries, infrastructure resources, engineering documentation, and deployment automation.
 
-Initially, the platform will contain the public website that introduces Joel Tola and showcases software projects. Future phases will introduce additional applications such as KnowledgeHub, Job Seeker, a technical blog, developer tools, AI experiments, and other independent software products.
+The platform requires a repository strategy that supports incremental growth while maintaining a consistent engineering experience across the ecosystem.
 
-Some applications may remain integrated within the main platform, while others may eventually become standalone products hosted on separate subdomains.
+Future applications may share user interface components, engineering standards, infrastructure, tooling, and documentation while remaining independently maintainable and deployable.
 
-A repository strategy is required that supports incremental growth, encourages code reuse, centralizes documentation, and maintains a consistent engineering experience across all projects.
+A repository organization is required that supports collaboration, reuse, discoverability, and long-term maintainability.
+
+---
+
+# Decision Drivers
+
+The repository strategy has been evaluated using the following criteria:
+
+* Long-term maintainability.
+* Code reuse.
+* Engineering consistency.
+* Simplicity.
+* Discoverability.
+* Shared tooling.
+* Documentation centralization.
+* Incremental platform evolution.
+* Independent application development.
 
 ---
 
 # Decision
 
-The Engineering Platform will be developed using a **monorepo**.
+The Engineering Platform will adopt a **monorepo architecture**.
 
-The monorepo will contain:
+The monorepo will act as the single engineering workspace for the platform and will contain:
 
 * Platform applications
-* Shared packages and libraries
+* Shared packages
 * Infrastructure configuration
 * Engineering documentation
-* Automation and CI/CD configuration
+* Automation
+* CI/CD configuration
 
-Each application will remain logically independent while sharing common engineering resources where appropriate.
+Applications remain logically independent while sharing engineering resources where appropriate.
 
-The repository structure should support adding, modifying, or removing applications without requiring significant reorganization.
+The repository architecture should support adding, modifying, or removing applications without requiring significant structural changes.
 
-The monorepo is intended to be the primary engineering workspace for the Engineering Platform.
+The monorepo establishes a consistent engineering environment while allowing applications to evolve independently.
 
 ---
 
 # Rationale
 
-The monorepo approach aligns with the long-term vision of the Engineering Platform.
+The Engineering Platform is expected to grow continuously over multiple years.
 
-It provides a single location for all engineering assets while encouraging consistency across projects.
+A monorepo provides a unified engineering workspace that encourages consistency, simplifies maintenance, and enables shared engineering assets.
 
-As the platform grows, multiple applications are expected to share common resources such as:
+Common resources such as UI components, utilities, documentation, infrastructure configuration, and development tooling can be maintained in a single location, reducing duplication and configuration drift.
 
-* User interface components
-* Type definitions
-* Utility libraries
-* Development tooling
-* Documentation
-* Infrastructure configuration
-* CI/CD pipelines
+The monorepo also improves discoverability by allowing developers to understand the entire platform from one repository while preserving logical boundaries between applications.
 
-A monorepo simplifies maintenance of these shared assets while reducing duplication and configuration drift.
-
-This approach also provides a consistent development experience, making it easier to navigate, maintain, and evolve the platform over time.
+This strategy aligns with the long-term vision of the Engineering Platform and complements the Platform Engineering Standards defined in ADR-0003.
 
 ---
 
 # Alternatives Considered
 
-## Alternative 1 – Independent Repository for Every Project
+## Alternative 1 – Independent Repository for Every Application
 
 **Rejected**
 
-Maintaining a separate repository for each application would duplicate configuration, documentation, infrastructure, and engineering standards.
-
-Sharing common functionality between projects would become more difficult and increase long-term maintenance effort.
+Maintaining separate repositories would duplicate infrastructure, engineering standards, CI/CD configuration, documentation, and shared tooling while increasing maintenance overhead.
 
 ---
 
-## Alternative 2 – Single Repository for the Platform Only
+## Alternative 2 – Repository for the Platform Only
 
 **Rejected**
 
-Keeping only the platform in the repository would require future applications to be managed independently from the beginning, limiting opportunities for shared tooling and coordinated evolution.
+Managing future applications independently from the beginning would reduce opportunities for shared engineering practices and coordinated platform evolution.
 
 ---
 
-## Alternative 3 – Distributed Microservice Repositories
+## Alternative 3 – Distributed Repository Strategy
 
 **Rejected**
 
-A fully distributed repository strategy introduces unnecessary complexity for the current scale of the platform.
-
-The additional operational overhead is not justified during the early stages of development.
+A fully distributed repository strategy introduces unnecessary operational complexity at the current scale of the Engineering Platform.
 
 ---
 
@@ -143,37 +154,42 @@ The additional operational overhead is not justified during the early stages of 
 
 * Centralized engineering documentation.
 * Shared development tooling.
+* Shared infrastructure configuration.
 * Shared UI components and libraries.
-* Consistent coding standards.
-* Simplified dependency management.
+* Consistent engineering practices.
 * Unified CI/CD workflows.
-* Easier knowledge sharing across applications.
-* Improved discoverability of engineering assets.
-* Supports gradual platform evolution.
+* Improved knowledge sharing.
+* Simplified maintenance.
+* Supports long-term platform evolution.
 
 ## Negative
 
-* Increased repository size over time.
-* Repository organization requires discipline.
-* Shared dependencies must be managed carefully.
+* Repository size will increase over time.
+* Shared dependencies require governance.
 * Build tooling may become more sophisticated as the platform grows.
+* Repository organization requires engineering discipline.
 
-These trade-offs are considered acceptable given the expected long-term benefits.
+These trade-offs are considered acceptable given the expected evolution of the Engineering Platform.
 
 ---
 
 # Future Evolution
 
-The monorepo does not require all applications to be deployed together.
+The monorepo does **not** require all applications to:
 
-Applications may:
+* Use identical technologies.
+* Be deployed together.
+* Share release cycles.
+* Share implementation details.
 
-* Share infrastructure.
+Future applications may:
+
+* Use different technology stacks.
 * Be deployed independently.
-* Use different technology stacks when justified.
-* Move to dedicated repositories in the future if operational requirements make separation beneficial.
+* Become standalone products.
+* Be extracted into dedicated repositories if future operational requirements justify doing so.
 
-The repository strategy should enable evolution without imposing unnecessary constraints on future architectural decisions.
+Repository organization should support evolution rather than constrain it.
 
 ---
 
@@ -186,14 +202,14 @@ The repository strategy should enable evolution without imposing unnecessary con
 ## Related ADRs
 
 * ADR-0001 – Engineering Platform Foundation
-* ADR-0003 – Technology Stack Selection *(planned)*
-* ADR-0005 – Deployment Strategy *(planned)*
+* ADR-0003 – Engineering Platform Technology Strategy
 
 ## Related Documentation
 
+* `vision.md`
+* `roadmap.md`
 * `architecture/system-overview.md`
 * `architecture/folder-structure.md`
-* `roadmap.md`
 
 ---
 
@@ -201,4 +217,12 @@ The repository strategy should enable evolution without imposing unnecessary con
 
 This ADR establishes the repository strategy for the Engineering Platform.
 
-It intentionally does **not** define the internal directory layout, build tools, workspace manager, or package organization. Those implementation details are documented separately and may evolve without changing the decision to adopt a monorepo architecture.
+It intentionally does not define the internal folder structure, workspace tooling, package management, or build system. Those implementation details are documented separately and may evolve without changing the architectural decision to adopt a monorepo.
+
+---
+
+# Revision History
+
+Version	    Date	        Description
+1.0	        2026-07-01	    Initial version.
+1.1	        2026-07-01	    Updated to align with the standardized ADR template, added Decision Drivers, clarified repository strategy, and aligned terminology with ADR-0003.
